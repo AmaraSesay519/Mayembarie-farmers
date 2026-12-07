@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about the thoughtful, locally grounded principles that guide Mayembaerie Agricultural Farm.">
+  <title>Our Approach | Mayembaerie Agricultural Farm</title>
+  <style>
+    :root {
+      --forest: #173d31;
+      --forest-light: #245440;
+      --leaf: #5b7d43;
+      --lime: #dce8b6;
+      --cream: #f7f5ec;
+      --paper: #fffefa;
+      --ink: #1d3028;
+      --muted: #65756c;
+      --gold: #d69a45;
+      --line: #e6e8df;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+    .announcement { padding: 9px 16px; color: #f6f5eb; background: var(--forest); text-align: center; font-size: 12px; letter-spacing: .04em; }
+    .announcement span { color: var(--lime); }
+    .site-header { position: relative; z-index: 5; background: rgba(255, 254, 250, .97); border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; text-decoration: none; }
+    .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 50% 50% 50% 12px; color: white; background: var(--forest); font-family: var(--serif); font-size: 20px; font-weight: bold; }
+    .brand-copy { line-height: 1.15; }
+    .brand-name { display: block; color: var(--forest); font-family: var(--serif); font-size: 17px; font-weight: bold; }
+    .brand-place { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
+    .primary-nav { display: flex; align-items: center; gap: 25px; }
+    .primary-nav a { color: #41534a; font-size: 13px; font-weight: 600; text-decoration: none; }
+    .primary-nav a:hover, .primary-nav a[aria-current="page"] { color: var(--leaf); }
+    .primary-nav .nav-contact { padding: 11px 17px; border-radius: 4px; color: white; background: var(--forest); }
+    .primary-nav .nav-contact:hover { color: white; background: var(--forest-light); }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 4px; color: var(--forest); background: var(--paper); font-size: 23px; cursor: pointer; }
+
+    .page-hero { position: relative; overflow: hidden; min-height: 365px; display: flex; align-items: center; background: linear-gradient(112deg, #f1f0e2 0%, #e6ead7 54%, #cbd9b7 100%); }
+    .page-hero::before, .page-hero::after { position: absolute; content: ""; pointer-events: none; }
+    .page-hero::before {
+      right: -7%; bottom: -16%; width: 57%; height: 66%; border-radius: 60% 0 0 0;
+      background: repeating-linear-gradient(169deg, transparent 0 23px, rgba(42, 84, 49, .43) 24px 27px, transparent 28px 47px), #849b68;
+      transform: rotate(-6deg);
+    }
+    .page-hero::after { top: 16%; right: 15%; width: 94px; height: 94px; border-radius: 50%; background: rgba(214, 154, 69, .65); box-shadow: 0 0 0 21px rgba(255, 254, 250, .16); }
+    .page-hero-content { position: relative; z-index: 1; max-width: 660px; padding: 65px 0 72px; }
+    .eyebrow, .section-kicker { margin: 0 0 13px; color: var(--leaf); font-size: 11px; font-weight: bold; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--forest-light); }
+    .eyebrow::before { width: 25px; height: 1px; background: var(--gold); content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    .page-hero h1 { max-width: 630px; margin-bottom: 16px; color: var(--forest); font-family: var(--serif); font-size: clamp(42px, 6vw, 66px); font-weight: normal; letter-spacing: -.04em; line-height: 1.06; }
+    .page-hero-content > p:last-child { max-width: 500px; margin-bottom: 0; color: #40564a; font-size: 16px; }
+    .breadcrumb { padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .breadcrumb a { color: var(--forest); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+    .breadcrumb span { padding: 0 8px; color: #a4ad9e; }
+
+    .intro-section { padding: 73px 0 64px; }
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 72px; }
+    .section-title { margin-bottom: 17px; color: var(--forest); font-family: var(--serif); font-size: clamp(32px, 4vw, 45px); font-weight: normal; letter-spacing: -.03em; line-height: 1.15; }
+    .intro-copy p:not(.section-kicker) { margin-bottom: 14px; color: var(--muted); font-size: 14px; }
+    .field-art { position: relative; min-height: 310px; overflow: hidden; background: linear-gradient(180deg, #e6eddf 0%, #eff0df 47%, #c5d1aa 48%, #819665 100%); }
+    .field-art::before { position: absolute; right: -10%; bottom: -15%; left: -9%; height: 60%; border-radius: 50% 50% 0 0 / 31% 35% 0 0; background: repeating-linear-gradient(168deg, transparent 0 19px, rgba(235, 224, 172, .65) 20px 23px, transparent 24px 42px), #6f8b58; transform: rotate(-5deg); content: ""; }
+    .field-art::after { position: absolute; top: 38px; right: 48px; width: 58px; height: 58px; border-radius: 50%; background: #e8c879; content: ""; }
+    .field-label { position: absolute; z-index: 1; right: 16px; bottom: 16px; left: 16px; padding: 14px 17px; border-left: 3px solid var(--gold); color: white; background: rgba(23, 61, 49, .88); font-family: var(--serif); font-size: 17px; }
+    .field-label small { display: block; color: #dbe5cc; font-family: var(--sans); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+
+    .principles-section { padding: 72px 0 78px; background: var(--cream); }
+    .section-heading { max-width: 640px; margin: 0 auto 34px; text-align: center; }
+    .section-heading > p:last-child { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+    .principle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .principle-card { min-height: 208px; padding: 26px 25px; border: 1px solid #e8e8dc; background: var(--paper); }
+    .principle-number { display: inline-grid; width: 37px; height: 37px; place-items: center; margin-bottom: 15px; border-radius: 50%; color: var(--forest); background: var(--lime); font-family: var(--serif); }
+    .principle-card h3 { margin-bottom: 8px; color: var(--forest); font-family: var(--serif); font-size: 21px; font-weight: normal; }
+    .principle-card p { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+
+    .note-section { padding: 57px 0 66px; }
+    .practice-note { padding: 24px 27px; border-left: 3px solid var(--gold); background: #fbfaf4; }
+    .practice-note h2 { margin-bottom: 6px; color: var(--forest); font-family: var(--serif); font-size: 22px; font-weight: normal; }
+    .practice-note p { max-width: 820px; margin: 0; color: var(--muted); font-size: 13px; }
+
+    .next-section { padding: 63px 0; color: white; background: var(--forest); }
+    .next-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .next-section .section-kicker { color: #d2e0ad; }
+    .next-section h2 { max-width: 590px; margin-bottom: 0; font-family: var(--serif); font-size: clamp(28px, 4vw, 40px); font-weight: normal; line-height: 1.15; }
+    .button { min-height: 48px; display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; padding: 0 21px; border: 1px solid #e8d2a3; border-radius: 3px; color: var(--forest); background: #e8d2a3; font-size: 13px; font-weight: bold; text-decoration: none; }
+    .button:hover { background: #f2dfb6; }
+
+    .site-footer { padding: 36px 0 25px; color: #dce5dc; background: #102e25; }
+    .footer-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; padding-bottom: 27px; }
+    .footer-brand .brand-name { color: white; }
+    .footer-brand .brand-place { color: #b7c8b7; }
+    .footer-location { max-width: 270px; margin: 5px 0 0; color: #bfcec2; font-size: 12px; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, .16); color: #aabdaf; font-size: 11px; }
+
+    @media (max-width: 900px) {
+      .primary-nav { gap: 16px; }
+      .primary-nav a { font-size: 12px; }
+      .intro-grid { gap: 40px; }
+    }
+    @media (max-width: 740px) {
+      .container { width: min(100% - 36px, 560px); }
+      .header-inner { min-height: 72px; }
+      .menu-toggle { display: block; }
+      .primary-nav { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 17px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .primary-nav.is-open { display: flex; flex-direction: column; }
+      .primary-nav a { padding: 12px 4px; font-size: 14px; }
+      .primary-nav .nav-contact { margin-top: 6px; padding: 12px 14px; text-align: center; }
+      .page-hero { min-height: 335px; }
+      .page-hero-content { padding: 61px 0; }
+      .page-hero::before { right: -22%; width: 75%; }
+      .page-hero::after { right: 9%; width: 66px; height: 66px; }
+      .intro-section, .principles-section { padding: 59px 0; }
+      .intro-grid { grid-template-columns: 1fr; gap: 25px; }
+      .field-art { min-height: 260px; }
+      .principle-grid { grid-template-columns: 1fr; gap: 12px; }
+      .principle-card { min-height: auto; }
+      .note-section { padding: 44px 0 54px; }
+      .next-inner { align-items: flex-start; flex-direction: column; }
+      .footer-main { flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .container { width: calc(100% - 30px); }
+      .brand-name { font-size: 15px; }
+      .brand-mark { width: 39px; height: 39px; }
+      .page-hero h1 { font-size: 43px; }
+      .practice-note { padding: 21px; }
+      .footer-bottom { flex-direction: column; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Rooted in our community <span>·</span> Growing with care in Mayemberiee Village</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Mayembaerie Agricultural Farm home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span class="brand-copy">
+          <span class="brand-name">Mayembaerie Farm</span>
+          <span class="brand-place">Magburaka · Sierra Leone</span>
+        </span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+      <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">The Farm</a>
+        <a href="crops.html">Crops</a>
+        <a href="practices.html" aria-current="page">Our Approach</a>
+        <a href="products.html">Products</a>
+        <a href="community.html">Community</a>
+        <a class="nav-contact" href="contact.html">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <div class="page-hero-content">
+          <p class="eyebrow">Our approach</p>
+          <h1 id="page-title">Thoughtful growing, rooted in place.</h1>
+          <p>Good farming starts with paying attention to the land, learning from local experience, and making careful choices season by season.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="breadcrumb container" aria-label="Breadcrumb">
+      <a href="index.html">Home</a><span aria-hidden="true">/</span><a href="crops.html">Crops</a><span aria-hidden="true">/</span><strong aria-current="page">Our Approach</strong>
+    </div>
+
+    <section class="intro-section" aria-labelledby="intro-title">
+      <div class="container intro-grid">
+        <div class="intro-copy">
+          <p class="section-kicker">Care in every season</p>
+          <h2 class="section-title" id="intro-title">Farming is a practice of observation and learning.</h2>
+          <p>Every farm is shaped by its soil, weather, crops, and community. Our approach begins with understanding those local conditions and making decisions with care.</p>
+          <p>As our work develops, we aim to share what we learn and keep improving how we grow. The principles here describe our direction, rather than a claim about specific methods used on every field.</p>
+        </div>
+        <div class="field-art" role="img" aria-label="Illustration of cultivated fields beneath a warm sky">
+          <div class="field-label">Learn from the land<small>Mayemberiee Village · Sierra Leone</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles-section" aria-labelledby="principles-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="section-kicker">Principles that guide us</p>
+          <h2 class="section-title" id="principles-title">A considered approach to growing</h2>
+          <p>These commitments help us think about the needs of crops, the land, and the people connected to the farm.</p>
+        </div>
+        <div class="principle-grid">
+          <article class="principle-card">
+            <span class="principle-number" aria-hidden="true">01</span>
+            <h3>Care for the soil</h3>
+            <p>Healthy soil is essential to productive farming. We value practices and decisions that support the land over time.</p>
+          </article>
+          <article class="principle-card">
+            <span class="principle-number" aria-hidden="true">02</span>
+            <h3>Work with the seasons</h3>
+            <p>Crop choices and farm activities depend on local conditions. We aim to plan thoughtfully around seasonal change.</p>
+          </article>
+          <article class="principle-card">
+            <span class="principle-number" aria-hidden="true">03</span>
+            <h3>Learn through observation</h3>
+            <p>Paying attention to crops and field conditions helps guide practical decisions and continued learning.</p>
+          </article>
+          <article class="principle-card">
+            <span class="principle-number" aria-hidden="true">04</span>
+            <h3>Value local knowledge</h3>
+            <p>Experience within the community matters. Listening and learning together can help build a resilient farm.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="note-section" aria-labelledby="note-title">
+      <div class="container">
+        <div class="practice-note">
+          <h2 id="note-title">A growing commitment</h2>
+          <p>Our farming work is developing over time. For details about current crops, cultivation methods, or seasonal activities, please contact the farm directly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="next-section" aria-labelledby="next-title">
+      <div class="container next-inner">
+        <div>
+          <p class="section-kicker">From the farm</p>
+          <h2 id="next-title">Interested in produce from our fields?</h2>
+        </div>
+        <a class="button" href="products.html">Explore our products <span aria-hidden="true">&nbsp;→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="index.html">
+            <span class="brand-mark" aria-hidden="true">M</span>
+            <span class="brand-copy">
+              <span class="brand-name">Mayembaerie Farm</span>
+              <span class="brand-place">Magburaka · Sierra Leone</span>
+            </span>
+          </a>
+        </div>
+        <p class="footer-location">Mayemberiee Village<br>Near Magburaka Town, Sierra Leone</p>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> Mayembaerie Agricultural Farm</span>
+        <span>Rooted in community. Growing with care.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var menuButton = document.querySelector(".menu-toggle");
+      var navigation = document.getElementById("primary-navigation");
+      var year = document.getElementById("current-year");
+
+      menuButton.addEventListener("click", function () {
+        var isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+        menuButton.setAttribute("aria-expanded", String(!isExpanded));
+        menuButton.setAttribute("aria-label", isExpanded ? "Open navigation menu" : "Close navigation menu");
+        navigation.classList.toggle("is-open", !isExpanded);
+      });
+
+      year.textContent = new Date().getFullYear();
+    }());
+  </script>
+</body>
+</html>
