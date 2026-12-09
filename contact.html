@@ -5,83 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Contact Mayembaerie Agricultural Farm about produce, partnerships, or the farm.">
   <title>Get in touch | Mayembaerie Agricultural Farm</title>
-  <style>
-    :root {
-      --forest: #173d31; --forest-light: #245440; --leaf: #5b7d43; --lime: #dce8b6;
-      --cream: #f7f5ec; --paper: #fffefa; --ink: #1d3028; --muted: #65756c;
-      --gold: #d69a45; --line: #e6e8df; --serif: Georgia, "Times New Roman", serif;
-      --sans: Arial, Helvetica, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.6; }
-    a { color: inherit; }
-    .container { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-    .announcement { padding: 9px 16px; color: #f6f5eb; background: var(--forest); text-align: center; font-size: 12px; letter-spacing: .04em; }
-    .announcement span { color: var(--lime); }
-    .site-header { position: relative; z-index: 5; background: rgba(255,254,250,.97); border-bottom: 1px solid var(--line); }
-    .header-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; flex-shrink: 0; text-decoration: none; }
-    .brand-mark { width: 43px; height: 43px; display: grid; place-items: center; border-radius: 50% 50% 50% 12px; color: white; background: var(--forest); font: bold 20px var(--serif); }
-    .brand-copy { line-height: 1.15; }
-    .brand-name { display: block; color: var(--forest); font: bold 17px var(--serif); }
-    .brand-place { display: block; margin-top: 5px; color: var(--muted); font-size: 10px; letter-spacing: .09em; text-transform: uppercase; }
-    .primary-nav { display: flex; align-items: center; gap: 25px; }
-    .primary-nav a { color: #41534a; font-size: 13px; font-weight: 600; text-decoration: none; }
-    .primary-nav a:hover, .primary-nav a[aria-current="page"] { color: var(--leaf); }
-    .primary-nav .nav-contact { padding: 11px 17px; border-radius: 4px; color: white; background: var(--forest); }
-    .primary-nav .nav-contact:hover { color: white; background: var(--forest-light); }
-    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 4px; color: var(--forest); background: var(--paper); font-size: 23px; cursor: pointer; }
-    .page-hero { position: relative; overflow: hidden; min-height: 335px; display: flex; align-items: center; background: linear-gradient(112deg,#f1f0e2,#e6ead7 54%,#cbd9b7); }
-    .page-hero::before, .page-hero::after { position: absolute; content: ""; pointer-events: none; }
-    .page-hero::before { right: -7%; bottom: -16%; width: 57%; height: 66%; border-radius: 60% 0 0 0; background: repeating-linear-gradient(169deg,transparent 0 23px,rgba(42,84,49,.43) 24px 27px,transparent 28px 47px),#849b68; transform: rotate(-6deg); }
-    .page-hero::after { top: 16%; right: 15%; width: 94px; height: 94px; border-radius: 50%; background: rgba(214,154,69,.65); box-shadow: 0 0 0 21px rgba(255,254,250,.16); }
-    .hero-content { position: relative; z-index: 1; max-width: 660px; padding: 60px 0 66px; }
-    .eyebrow, .section-kicker { margin: 0 0 13px; color: var(--leaf); font-size: 11px; font-weight: bold; letter-spacing: .14em; text-transform: uppercase; }
-    .eyebrow { display: flex; align-items: center; gap: 9px; color: var(--forest-light); }
-    .eyebrow::before { width: 25px; height: 1px; background: var(--gold); content: ""; }
-    h1, h2, h3, p { margin-top: 0; }
-    .page-hero h1 { max-width: 630px; margin-bottom: 16px; color: var(--forest); font: normal clamp(42px,6vw,66px)/1.06 var(--serif); letter-spacing: -.04em; }
-    .hero-content > p:last-child { max-width: 500px; margin-bottom: 0; color: #40564a; font-size: 16px; }
-    .breadcrumb { padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    .breadcrumb a { color: var(--forest); text-decoration-color: var(--gold); text-underline-offset: 3px; }
-    .breadcrumb span { padding: 0 8px; color: #a4ad9e; }
-    .contact-section { padding: 70px 0 78px; }
-    .contact-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: stretch; }
-    .contact-panel { padding: 31px; border: 1px solid var(--line); background: var(--paper); }
-    .section-title { margin-bottom: 13px; color: var(--forest); font: normal clamp(30px,4vw,42px)/1.15 var(--serif); letter-spacing: -.03em; }
-    .contact-panel > p { color: var(--muted); font-size: 14px; }
-    .contact-status { margin-top: 22px; padding: 19px 20px; border-left: 3px solid var(--gold); background: var(--cream); }
-    .contact-status h3 { margin-bottom: 6px; color: var(--forest); font: normal 20px var(--serif); }
-    .contact-status p { margin: 0; color: var(--muted); font-size: 13px; }
-    .location-panel { padding: 31px; color: white; background: var(--forest); }
-    .location-panel .section-kicker { color: #d2e0ad; }
-    .location-panel h2 { margin-bottom: 12px; font: normal 32px/1.15 var(--serif); }
-    .location-panel p { margin-bottom: 18px; color: #dce5dc; font-size: 14px; }
-    .location-note { padding-top: 17px; border-top: 1px solid rgba(255,255,255,.2); color: #c4d2c5; font-size: 12px; }
-    .topics { padding: 55px 0; background: var(--cream); }
-    .topic-inner { display: flex; align-items: center; justify-content: space-between; gap: 35px; }
-    .topic-inner h2 { max-width: 570px; margin: 0; color: var(--forest); font: normal clamp(28px,4vw,38px)/1.15 var(--serif); }
-    .topic-list { display: grid; grid-template-columns: repeat(2,auto); gap: 9px 25px; margin: 0; padding: 0; color: var(--muted); font-size: 13px; list-style: none; }
-    .topic-list li::before { margin-right: 8px; color: var(--leaf); content: "•"; }
-    .site-footer { padding: 36px 0 25px; color: #dce5dc; background: #102e25; }
-    .footer-main { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; padding-bottom: 27px; }
-    .footer-brand .brand-name { color: white; } .footer-brand .brand-place { color: #b7c8b7; }
-    .footer-location { max-width: 270px; margin: 5px 0 0; color: #bfcec2; font-size: 12px; }
-    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.16); color: #aabdaf; font-size: 11px; }
-    @media (max-width: 900px) { .primary-nav { gap: 16px; } .primary-nav a { font-size: 12px; } .contact-grid { grid-template-columns: 1fr 1fr; } .topic-inner { align-items: flex-start; flex-direction: column; } }
-    @media (max-width: 740px) {
-      .container { width: min(100% - 36px,560px); } .header-inner { min-height: 72px; } .menu-toggle { display: block; }
-      .primary-nav { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 17px; border-bottom: 1px solid var(--line); background: var(--paper); }
-      .primary-nav.is-open { display: flex; flex-direction: column; } .primary-nav a { padding: 12px 4px; font-size: 14px; }
-      .primary-nav .nav-contact { margin-top: 6px; padding: 12px 14px; text-align: center; } .page-hero { min-height: 315px; }
-      .hero-content { padding: 55px 0; } .page-hero::before { right: -22%; width: 75%; } .page-hero::after { right: 9%; width: 66px; height: 66px; }
-      .contact-section { padding: 53px 0; } .contact-grid { grid-template-columns: 1fr; gap: 14px; } .contact-panel, .location-panel { padding: 24px; }
-      .topic-list { grid-template-columns: 1fr; } .footer-main { flex-direction: column; }
-    }
-    @media (max-width: 420px) { .container { width: calc(100% - 30px); } .brand-name { font-size: 15px; } .brand-mark { width: 39px; height: 39px; } .page-hero h1 { font-size: 43px; } .footer-bottom { flex-direction: column; gap: 5px; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-  </style>
+  <link rel="stylesheet" href="static/css/contact.css">
 </head>
 <body>
   <div class="announcement">Rooted in our community <span>·</span> Growing with care in Mayemberiee Village</div>
@@ -117,19 +41,6 @@
     <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">M</span><span class="brand-copy"><span class="brand-name">Mayembaerie Farm</span><span class="brand-place">Magburaka · Sierra Leone</span></span></a></div>
     <p class="footer-location">Mayemberiee Village<br>Near Magburaka Town, Sierra Leone</p>
   </div><div class="footer-bottom"><span>© <span id="current-year">2026</span> Mayembaerie Agricultural Farm</span><span>Rooted in community. Growing with care.</span></div></div></footer>
-  <script>
-    (function () {
-      var menuButton = document.querySelector(".menu-toggle");
-      var navigation = document.getElementById("primary-navigation");
-      var year = document.getElementById("current-year");
-      menuButton.addEventListener("click", function () {
-        var isExpanded = menuButton.getAttribute("aria-expanded") === "true";
-        menuButton.setAttribute("aria-expanded", String(!isExpanded));
-        menuButton.setAttribute("aria-label", isExpanded ? "Open navigation menu" : "Close navigation menu");
-        navigation.classList.toggle("is-open", !isExpanded);
-      });
-      year.textContent = new Date().getFullYear();
-    }());
-  </script>
+  <script src="static/js/site.js"></script>
 </body>
 </html>
